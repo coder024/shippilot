@@ -20,10 +20,10 @@ resource "aws_iam_role_policy_attachment" "execution" {
 }
 
 resource "aws_iam_role_policy" "read_secrets" {
-  name   = "read-app-secrets"
-  role   = aws_iam_role.execution.id
+  name = "read-app-secrets"
+  role = aws_iam_role.execution.id
   policy = jsonencode({
-    Version   = "2012-10-17"
+    Version = "2012-10-17"
     Statement = [{
       Effect   = "Allow"
       Action   = ["secretsmanager:GetSecretValue"]
@@ -123,16 +123,16 @@ resource "aws_ecs_task_definition" "svc" {
     operating_system_family = "LINUX"
   }
   container_definitions = jsonencode([{
-    name             = each.key
-    image            = each.value.image
-    essential        = true
-    command          = each.value.command
-    environment      = each.value.env
-    secrets          = each.value.secrets
-    portMappings     = each.value.port == null ? [] : [{ containerPort = each.value.port, protocol = "tcp" }]
+    name         = each.key
+    image        = each.value.image
+    essential    = true
+    command      = each.value.command
+    environment  = each.value.env
+    secrets      = each.value.secrets
+    portMappings = each.value.port == null ? [] : [{ containerPort = each.value.port, protocol = "tcp" }]
     logConfiguration = {
       logDriver = "awslogs"
-      options   = {
+      options = {
         awslogs-group         = aws_cloudwatch_log_group.app[each.key].name
         awslogs-region        = var.region
         awslogs-stream-prefix = each.key

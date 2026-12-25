@@ -117,7 +117,7 @@ resource "aws_ecr_repository" "repo" {
 resource "aws_ecr_lifecycle_policy" "keep_recent" {
   for_each   = aws_ecr_repository.repo
   repository = each.value.name
-  policy     = jsonencode({ rules = [{
+  policy = jsonencode({ rules = [{
     rulePriority = 1, description = "keep the last 30 images",
     selection    = { tagStatus = "any", countType = "imageCountMoreThan", countNumber = 30 },
     action       = { type = "expire" }
@@ -176,7 +176,7 @@ resource "aws_secretsmanager_secret" "app" {
 }
 
 resource "aws_secretsmanager_secret_version" "app" {
-  secret_id     = aws_secretsmanager_secret.app.id
+  secret_id = aws_secretsmanager_secret.app.id
   secret_string = jsonencode({
     jwt_secret            = random_password.jwt.result
     github_webhook_secret = "set-me"
