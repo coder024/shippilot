@@ -1,0 +1,49 @@
+[
+  {
+    "id": "PAY-101",
+    "title": "Checkout: show order total and confirm payment",
+    "state": "open",
+    "labels": [
+      "feature",
+      "checkout"
+    ],
+    "body": "As a shopper I want to see my total and get clear feedback after paying.",
+    "acceptance_criteria": [
+      "The order total is visible on the checkout page",
+      "Clicking Pay now completes the payment and shows a success message",
+      "If the payment fails, an error message is shown",
+      "The Pay now button is disabled while the payment is processing"
+    ]
+  },
+  {
+    "id": "PAY-102",
+    "title": "Partial refunds over 30 days are rejected incorrectly",
+    "state": "open",
+    "labels": [
+      "bug",
+      "sev2",
+      "refunds"
+    ],
+    "body": "Merchants in IST timezone see 'outside refund window' a day early. Likely naive datetime."
+  },
+  {
+    "id": "PAY-103",
+    "title": "Ledger imbalance on duplicate refund webhook",
+    "state": "open",
+    "labels": [
+      "bug",
+      "blocker",
+      "ledger"
+    ],
+    "body": "A retried refund webhook posts the merchant debit twice. Blocks the 2.4 release."
+  },
+  {
+    "id": "PAY-104",
+    "title": "Support BHD in receipts",
+    "state": "closed",
+    "labels": [
+      "feature"
+    ],
+    "body": "Receipts must show 3 decimals for BHD."
+  }
+]

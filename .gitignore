@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+*.egg-info/
+backend/*.db
+backend/evals/reports/*.json
+!backend/evals/reports/hnsw_benchmark.json
+.env
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+
+# Terraform
+infra/terraform/.terraform/
+*.tfstate*
+
+.venv/
+.DS_Store

@@ -1,0 +1,83 @@
+[
+  {
+    "vectors": 1000,
+    "ef": 32,
+    "recall_at_10": 1.0,
+    "comparisons": 378,
+    "hnsw_ms": 0.22,
+    "exact_numpy_ms": 0.02,
+    "build_s": 1.2
+  },
+  {
+    "vectors": 1000,
+    "ef": 64,
+    "recall_at_10": 1.0,
+    "comparisons": 611,
+    "hnsw_ms": 0.4,
+    "exact_numpy_ms": 0.02,
+    "build_s": 1.2
+  },
+  {
+    "vectors": 1000,
+    "ef": 128,
+    "recall_at_10": 1.0,
+    "comparisons": 851,
+    "hnsw_ms": 0.69,
+    "exact_numpy_ms": 0.02,
+    "build_s": 1.2
+  },
+  {
+    "vectors": 5000,
+    "ef": 32,
+    "recall_at_10": 1.0,
+    "comparisons": 313,
+    "hnsw_ms": 0.22,
+    "exact_numpy_ms": 0.1,
+    "build_s": 7.1
+  },
+  {
+    "vectors": 5000,
+    "ef": 64,
+    "recall_at_10": 1.0,
+    "comparisons": 438,
+    "hnsw_ms": 0.36,
+    "exact_numpy_ms": 0.1,
+    "build_s": 7.1
+  },
+  {
+    "vectors": 5000,
+    "ef": 128,
+    "recall_at_10": 1.0,
+    "comparisons": 850,
+    "hnsw_ms": 0.68,
+    "exact_numpy_ms": 0.1,
+    "build_s": 7.1
+  },
+  {
+    "vectors": 20000,
+    "ef": 32,
+    "recall_at_10": 0.988,
+    "comparisons": 455,
+    "hnsw_ms": 0.31,
+    "exact_numpy_ms": 0.43,
+    "build_s": 29.6
+  },
+  {
+    "vectors": 20000,
+    "ef": 64,
+    "recall_at_10": 1.0,
+    "comparisons": 519,
+    "hnsw_ms": 0.45,
+    "exact_numpy_ms": 0.43,
+    "build_s": 29.6
+  },
+  {
+    "vectors": 20000,
+    "ef": 128,
+    "recall_at_10": 1.0,
+    "comparisons": 568,
+    "hnsw_ms": 0.65,
+    "exact_numpy_ms": 0.43,
+    "build_s": 29.6
+  }
+]

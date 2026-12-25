@@ -1,0 +1,22 @@
+{"query": "outside refund window error", "expected": "src/payments/refunds.py"}
+{"query": "REFUND_WINDOW_DAYS", "expected": "src/payments/refunds.py"}
+{"query": "how many decimal places does JPY use", "expected": "src/payments/currency.py"}
+{"query": "round_minor_units ROUND_HALF_EVEN quantize", "expected": "src/payments/currency.py"}
+{"query": "UnsupportedCurrencyError convert amount between currencies", "expected": "src/payments/currency.py"}
+{"query": "double entry ledger balance check is_balanced", "expected": "src/payments/ledger.py"}
+{"query": "post ledger entry for account", "expected": "src/payments/ledger.py"}
+{"query": "risk score blocked country", "expected": "src/payments/fraud.py"}
+{"query": "HIGH_RISK_THRESHOLD should_block", "expected": "src/payments/fraud.py"}
+{"query": "payment blocked by risk checks 402", "expected": "src/payments/api.py"}
+{"query": "refund endpoint returns 422", "expected": "src/payments/api.py"}
+{"query": "send receipt email smtp", "expected": "src/payments/notifications.py"}
+{"query": "database migrations create refunds table", "expected": "src/payments/db.py"}
+{"query": "retry connection psycopg OperationalError", "expected": "src/payments/db.py"}
+{"query": "Pay now button checkout component", "expected": "web/src/Checkout.tsx"}
+{"query": "Payment failed, please try again alert", "expected": "web/src/Checkout.tsx"}
+{"query": "formatAmount Intl.NumberFormat currency", "expected": "web/src/api.ts"}
+{"query": "createPayment fetch POST /payments", "expected": "web/src/api.ts"}
+{"query": "ledger imbalance alert runbook", "expected": "docs/RUNBOOK.md"}
+{"query": "partially refunded payment status enum", "expected": "src/payments/models.py"}
+{"query": "refundable amount property", "expected": "src/payments/models.py"}
+{"query": "test that the refund window expired raises", "expected": "tests/test_refunds.py"}

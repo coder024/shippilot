@@ -1,0 +1,68 @@
+# Full stack locally:  docker compose up --build   ->  http://localhost:3000  (dev@payments.example / shippilot)
+# Traces: http://localhost:16686 (Jaeger)
+
+x-backend-env: &backend-env
+  SHIPPILOT_ENV: dev
+  SHIPPILOT_DATABASE_URL: postgresql+psycopg://shippilot:shippilot@db:5432/shippilot
+  SHIPPILOT_VECTOR_STORE: pgvector
+  SHIPPILOT_QUEUE_BACKEND: redis
+  SHIPPILOT_REDIS_URL: redis://redis:6379/0
+  SHIPPILOT_OTEL_ENABLED: "true"
+  SHIPPILOT_OTEL_ENDPOINT: http://jaeger:4317
+  # Optional: real LLM and real GitHub. Without them, everything runs on fixtures + the rule-based baseline.
+  SHIPPILOT_LLM_PROVIDER: ${SHIPPILOT_LLM_PROVIDER:-rule_based}
+  SHIPPILOT_ANTHROPIC_API_KEY: ${SHIPPILOT_ANTHROPIC_API_KEY:-}
+  SHIPPILOT_INTEGRATIONS_BACKEND: ${SHIPPILOT_INTEGRATIONS_BACKEND:-fixtures}
+  SHIPPILOT_GITHUB_TOKEN: ${SHIPPILOT_GITHUB_TOKEN:-}
+  SHIPPILOT_GITHUB_REPO: ${SHIPPILOT_GITHUB_REPO:-}
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: shippilot
+      POSTGRES_PASSWORD: shippilot
+      POSTGRES_DB: shippilot
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shippilot"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+
+  api:
+    build: ./backend
+    environment: *backend-env
+    ports: ["8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  worker:
+    build: ./backend
+    command: ["python", "-m", "app.ingestion.worker"]
+    environment: *backend-env
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  web:
+    build: ./frontend
+    ports: ["3000:80"]
+    depends_on: [api]
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.60
+    ports: ["16686:16686", "4317:4317"]
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+
+volumes:
+  pgdata:

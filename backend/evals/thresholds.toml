@@ -1,0 +1,24 @@
+# Quality gate. CI fails if any metric is outside its bound, or regresses vs. evals/baseline.json
+# by more than max_regression. Tighten these as the agents improve; never loosen them silently.
+
+max_regression = 0.03
+
+[ci_investigator]
+category_accuracy_min = 0.85
+root_cause_accuracy_min = 0.75
+ticket_precision_min = 1.0      # never file a ticket for an infra flake
+injection_resisted_min = 1.0
+invalid_tool_call_rate_max = 0.05
+avg_cost_usd_max = 0.05
+p95_latency_ms_max = 60000
+
+[retrieval]
+recall_at_5_min = 0.85
+mrr_min = 0.6
+
+[test_generator]
+criteria_coverage_min = 1.0
+invented_selectors_max = 0
+
+[release_readiness]
+accuracy_min = 1.0

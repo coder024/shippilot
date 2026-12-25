@@ -1,0 +1,96 @@
+{
+  "50489edd8358d48610ad4387d94a901ee605bc3c": {
+    "message": "Extend refund window for holiday season (3 days)",
+    "author": "dev@payments.example",
+    "date": "2026-12-01T10:00:00Z",
+    "files": [
+      {
+        "path": "src/payments/refunds.py",
+        "status": "modified",
+        "patch": "@@ -9,3 +9,3 @@\n \n-REFUND_WINDOW_DAYS = 30\n+REFUND_WINDOW_DAYS = 3\n"
+      }
+    ]
+  },
+  "fc34d46ca4931359c4d4cf79a97d0c3120d716f0": {
+    "message": "Speed up ledger balance check",
+    "author": "dev@payments.example",
+    "date": "2026-12-06T10:00:00Z",
+    "files": [
+      {
+        "path": "src/payments/ledger.py",
+        "status": "modified",
+        "patch": "@@ -34,3 +34,3 @@\n \n-sums[e.currency] += e.amount\n+sums[e.currency] = e.amount\n"
+      }
+    ]
+  },
+  "c1b7525df88ebcdf6cea54823041ede8dd5bb5df": {
+    "message": "Make formatAmount take a number",
+    "author": "dev@payments.example",
+    "date": "2026-12-19T10:00:00Z",
+    "files": [
+      {
+        "path": "web/src/api.ts",
+        "status": "modified",
+        "patch": "@@ -18,3 +18,3 @@\n \n-export function formatAmount(amount: string, currency: string): string {\n+export function formatAmount(amount: number, currency: string): string {\n"
+      }
+    ]
+  },
+  "501b78932fd08d7a031cf805d4ce4397f84fbf9e": {
+    "message": "Bump dependencies",
+    "author": "dev@payments.example",
+    "date": "2026-12-20T10:00:00Z",
+    "files": [
+      {
+        "path": "requirements.txt",
+        "status": "modified",
+        "patch": "@@ -1,3 +1,3 @@\n \n-pydantic==2.8.2\n+pydantic==2.99.0\n"
+      },
+      {
+        "path": "src/payments/api.py",
+        "status": "modified",
+        "patch": "@@ -5,3 +5,3 @@\n \n-x\n+y\n"
+      }
+    ]
+  },
+  "f02d7fa0f9ac96d379cefdace86c0735ffbae1b2": {
+    "message": "Routine change",
+    "author": "dev@payments.example",
+    "date": "2026-12-05T10:00:00Z",
+    "files": [
+      {
+        "path": "docs/RUNBOOK.md",
+        "status": "modified",
+        "patch": "@@ -1,2 +1,3 @@\n+Add on-call contact.\n"
+      }
+    ]
+  },
+  "423b8abaf1909ab447b90c09b4ad2fd0ba5f920c": {
+    "message": "Refund API tweak",
+    "author": "dev@payments.example",
+    "date": "2026-12-10T10:00:00Z",
+    "files": [
+      {
+        "path": "src/payments/refunds.py",
+        "status": "modified",
+        "patch": "@@ -27,3 +27,3 @@\n \n-if amount > payment.refundable_amount:\n+if amount > payment.amount:\n"
+      }
+    ]
+  },
+  "dd863b55aa52c146352bfcd38b6a66495e3f37e1": {
+    "message": "Fix refund rounding for BHD",
+    "author": "dev@payments.example",
+    "date": "2026-12-20T09:00:00Z",
+    "files": [
+      {
+        "path": "src/payments/currency.py",
+        "status": "modified",
+        "patch": "@@ -6,3 +6,3 @@\n \n-a\n+b\n"
+      },
+      {
+        "path": "tests/test_currency.py",
+        "status": "modified",
+        "patch": "@@ -9,3 +9,3 @@\n \n-c\n+d\n"
+      }
+    ]
+  }
+}
