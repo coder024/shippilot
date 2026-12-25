@@ -1,0 +1,25 @@
+# Public demo: one small container with the API, the React app, SQLite and in-memory search.
+# The full setup (Postgres, Redis, worker) is in docker-compose.yml.
+FROM node:22-alpine AS web
+WORKDIR /web
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY frontend ./
+RUN npm run build
+
+FROM python:3.12-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+RUN useradd --create-home --uid 10001 shippilot && mkdir /app && chown shippilot /app
+WORKDIR /app
+COPY backend/pyproject.toml ./
+COPY backend/app ./app
+RUN pip install --no-cache-dir .
+COPY --chown=shippilot backend/demo_data ./demo_data
+COPY --chown=shippilot backend/evals ./evals
+COPY --from=web /web/dist ./web
+USER shippilot
+# Fills the Evals page with real results, and stops the build if the quality gate fails.
+RUN python -m evals.run_evals
+ENV SHIPPILOT_STATIC_DIR=/app/web PORT=8000
+# One worker: search and rate limits live in this process's memory.
+CMD ["sh", "-c", "exec python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'"]

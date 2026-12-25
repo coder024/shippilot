@@ -19,6 +19,9 @@ class Settings(BaseSettings):
     # In AWS the password is injected from Secrets Manager; database_url then contains "{password}".
     db_password: str | None = None
 
+    # Single-service hosting: serve the built React app from the API. Unset when nginx or Vite serves it.
+    static_dir: Path | None = None
+
     # Auth
     jwt_secret: str = "dev-only-secret-change-me-in-production-0123456789"
     jwt_ttl_minutes: int = 60 * 8

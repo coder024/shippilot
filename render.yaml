@@ -1,0 +1,17 @@
+# Render Blueprint for the public demo. Sample data only, no API keys.
+services:
+  - type: web
+    name: shippilot
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile.render
+    healthCheckPath: /healthz
+    autoDeployTrigger: checksPass # deploy only when GitHub Actions is green
+    envVars:
+      - key: SHIPPILOT_ENV
+        value: dev # creates the demo users and sample repository on start
+      - key: SHIPPILOT_JWT_SECRET
+        generateValue: true
+      - key: SHIPPILOT_GITHUB_WEBHOOK_SECRET
+        generateValue: true

@@ -2,9 +2,12 @@ from __future__ import annotations
 
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.api.routes import health, router
 from app.config import get_settings
@@ -76,7 +79,21 @@ def create_app() -> FastAPI:
     app.include_router(router)
     app.include_router(health)
     setup_tracing(app)
+    if static_dir := get_settings().static_dir:
+        mount_frontend(app, static_dir)
     return app
+
+
+def mount_frontend(app: FastAPI, static_dir: Path) -> None:
+    """Serve the React build. Unknown paths get index.html, because routes like /runs/123 exist only in the browser."""
+    root = static_dir.resolve()
+    app.mount("/assets", StaticFiles(directory=root / "assets"), name="assets")
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def spa(path: str) -> FileResponse:
+        if path == "api" or path.startswith("api/"):
+            raise HTTPException(404, "not found")
+        return FileResponse(root / "index.html")
 
 
 app = create_app()
